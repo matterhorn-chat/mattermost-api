@@ -285,9 +285,9 @@ data ClientConfig = ClientConfig
 data LimitedClientConfig = LimitedClientConfig
   { limitedClientConfigVersion :: T.Text
   , limitedClientConfigBuildNumber :: T.Text
-  , limitedClientConfigBuildDate :: T.Text
+  , limitedClientConfigBuildDate :: Maybe T.Text
   , limitedClientConfigBuildHash :: T.Text
-  , limitedClientConfigBuildHashEnterprise :: T.Text
+  , limitedClientConfigBuildHashEnterprise :: Maybe T.Text
   , limitedClientConfigBuildEnterpriseReady :: T.Text
   } deriving (Read, Show, Eq)
 
@@ -295,9 +295,9 @@ instance A.FromJSON LimitedClientConfig where
   parseJSON = A.withObject "LimitedClientConfig" $ \o -> do
     limitedClientConfigVersion              <- o A..: "Version"
     limitedClientConfigBuildNumber          <- o A..: "BuildNumber"
-    limitedClientConfigBuildDate            <- o A..: "BuildDate"
+    limitedClientConfigBuildDate            <- o A..:? "BuildDate"
     limitedClientConfigBuildHash            <- o A..: "BuildHash"
-    limitedClientConfigBuildHashEnterprise  <- o A..: "BuildHashEnterprise"
+    limitedClientConfigBuildHashEnterprise  <- o A..:? "BuildHashEnterprise"
     limitedClientConfigBuildEnterpriseReady <- o A..: "BuildEnterpriseReady"
     return LimitedClientConfig { .. }
 
